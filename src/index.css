@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme Custom Properties ── */
+:root, .dark {
+    --color-bg-base: #0d141d;
+    --color-bg-surface: #0d141d;
+    --color-bg-surface-low: #151c25;
+    --color-bg-surface-container: #192029;
+    --color-bg-surface-high: #232a34;
+    --color-text-main: #dce3f0;
+    --color-text-muted: #a6b4c9;
+    --color-text-muted-dim: #7988a0;
+    --color-border-subtle: rgba(255, 255, 255, 0.10);
+    --color-border-strong: rgba(255, 255, 255, 0.20);
+    --color-glass-bg: rgba(13, 20, 29, 0.75);
+    --color-glass-nav-bg: rgba(13, 20, 29, 0.85);
+    --color-hero-gradient-overlay: #0d141d;
+    --color-shimmer-base: #151c25;
+    --color-shimmer-highlight: #232a34;
+    --color-rank-stroke: rgba(255, 255, 255, 0.35);
+    --color-rank-num: #0d141d;
+    --color-input-bg: rgba(255, 255, 255, 0.04);
+    --color-card-shadow: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+}
+
+.light {
+    --color-bg-base: #f8fafc;
+    --color-bg-surface: #ffffff;
+    --color-bg-surface-low: #f1f5f9;
+    --color-bg-surface-container: #ffffff;
+    --color-bg-surface-high: #e2e8f0;
+    --color-text-main: #0f172a;
+    --color-text-muted: #475569;
+    --color-text-muted-dim: #64748b;
+    --color-border-subtle: rgba(15, 23, 42, 0.12);
+    --color-border-strong: rgba(15, 23, 42, 0.24);
+    --color-glass-bg: rgba(255, 255, 255, 0.94);
+    --color-glass-nav-bg: rgba(255, 255, 255, 0.96);
+    --color-hero-gradient-overlay: #f8fafc;
+    --color-shimmer-base: #e2e8f0;
+    --color-shimmer-highlight: #f1f5f9;
+    --color-rank-stroke: rgba(15, 23, 42, 0.40);
+    --color-rank-num: rgba(15, 23, 42, 0.06);
+    --color-input-bg: #ffffff;
+    --color-card-shadow: rgba(15, 23, 42, 0.08);
+    color-scheme: light;
+}
+
+/* ── Base ── */
+body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-main);
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Smooth Theme Transitions ── */
+* {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-duration: 200ms;
+}
+
+/* Disable transitions for media elements to prevent jitter */
+img, video, canvas, svg {
+    transition: transform 300ms ease, opacity 300ms ease !important;
+}
+
+/* ── Glass effects ── */
+.glass-card {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: 0 4px 20px var(--color-card-shadow);
+}
+
+.glass-nav {
+    background: var(--color-glass-nav-bg);
+    backdrop-filter: blur(40px);
+    border-bottom: 1px solid var(--color-border-subtle);
+    box-shadow: 0px 4px 20px var(--color-card-shadow);
+}
+
+/* ── Hero gradient overlay ── */
+.hero-gradient {
+    background: linear-gradient(0deg, var(--color-hero-gradient-overlay) 0%, transparent 50%),
+                linear-gradient(90deg, var(--color-hero-gradient-overlay) 0%, transparent 60%);
+}
+
+/* ── Shimmer skeleton ── */
+.shimmer {
+    background: linear-gradient(90deg, var(--color-shimmer-base) 0%, var(--color-shimmer-highlight) 50%, var(--color-shimmer-base) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Material icons baseline ── */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ── Scrollbar hide for carousels ── */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ── Gold accent glow on hover ── */
+.gold-glow {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+.gold-glow:hover {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+/* ── Premium Cinematic Easing & Motion Rules ── */
+.ease-premium {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ease-premium,
+    .transition-transform,
+    .transition-all,
+    .animate-subtle-zoom,
+    .animate-fade-in,
+    .animate-slide-up {
+        transition: none !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}
+
+/* ── Top 10 Ranking Numbers ── */
+.rank-number {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--color-rank-num);
+    -webkit-text-stroke: 2.5px var(--color-rank-stroke);
+    text-shadow: 4px 4px 12px var(--color-card-shadow);
+    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-text-stroke 300ms cubic-bezier(0.22, 1, 0.36, 1), text-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: color, -webkit-text-stroke, text-shadow;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.group:hover .rank-number,
+.group:active .rank-number {
+    -webkit-text-stroke: 2.5px #f2ca50;
+    text-shadow: 0 0 25px rgba(212, 175, 55, 0.35), 4px 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Hero Carousel Progress Bar ── */
+@keyframes hero-progress {
+    from { width: 0%; }
+    to   { width: 100%; }
+}
+
+/* ── Cinematic entrance animations ── */
+@keyframes subtle-zoom {
+    from { transform: scale(1.08); }
+    to   { transform: scale(1.05); }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-subtle-zoom {
+    animation: subtle-zoom 8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+    animation: fade-in 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-up {
+    animation: slide-up 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Section Divider ── */
+.section-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.12) 20%,
+        rgba(212, 175, 55, 0.20) 50%,
+        rgba(212, 175, 55, 0.12) 80%,
+        transparent 100%
+    );
+}
+
+/* ── Image blur-up loading ── */
+.img-loading {
+    filter: blur(8px);
+    transition: filter 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-loaded {
+    filter: blur(0);
+}
+
+/* ── Button press feedback consistency ── */
+button:active:not(:disabled),
+[role="button"]:active:not(:disabled) {
+    transform: scale(0.96);
+    transition-duration: 80ms;
+}
+
+/* ── Native Form Element Theme Adaptation ── */
+input, select, textarea {
+    color-scheme: inherit;
+    background-color: var(--color-bg-surface-low);
+    color: var(--color-text-main);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted-dim);
+    opacity: 1;
+}
+
+/* Native select option theming */
+select option {
+    background-color: var(--color-bg-surface-container);
+    color: var(--color-text-main);
+}
+
+/* ── Light mode glass-card refinement ── */
+.light .glass-card {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* ── Light mode navbar ── */
+.light .glass-nav {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(15, 23, 42, 0.10);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}

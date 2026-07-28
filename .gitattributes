@@ -1,0 +1,6 @@
+# Normalize all text files to LF on checkout
+* text=auto eol=lf
+
+# Force batch scripts to keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
