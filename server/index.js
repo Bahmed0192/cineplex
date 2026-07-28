@@ -52,9 +52,38 @@ app.use(helmet({
 app.use(mongoSanitize());
 app.use(globalLimiter);
 
-// CORS mapping allowing cookie forwards
+// CORS mapping supporting CLIENT_URL, FRONTEND_URL, and CORS_ORIGIN env vars
+const rawOrigins = [
+  process.env.CLIENT_URL,
+  process.env.FRONTEND_URL,
+  process.env.CORS_ORIGIN,
+];
+
+const sanitizeUrl = (url) => (url ? url.trim().replace(/\/$/, '') : '');
+const configuredOrigins = rawOrigins.map(sanitizeUrl).filter(Boolean);
+
+const allowedOrigins = process.env.NODE_ENV === 'production'
+  ? (configuredOrigins.length > 0 ? configuredOrigins : ['https://cineplex-rouge.vercel.app'])
+  : [...configuredOrigins, 'http://localhost:5173', 'http://localhost:5174'];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow non-browser requests (Postman, curl, server-to-server)
+    if (!origin) return callback(null, true);
+
+    const cleanOrigin = origin.trim().replace(/\/$/, '');
+
+    if (allowedOrigins.includes(cleanOrigin) || allowedOrigins.includes('*')) {
+      return callback(null, true);
+    }
+
+    // In development mode, allow localhost origins
+    if (process.env.NODE_ENV !== 'production' && (cleanOrigin.includes('localhost') || cleanOrigin.includes('127.0.0.1'))) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`CORS policy blocked access for origin: ${origin}`));
+  },
   credentials: true,
 }));
 
